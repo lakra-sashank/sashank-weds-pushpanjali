@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Pushpanjali ♥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     HOW TO ADD HER PHOTOS:
+     Search for "PHOTO SLOT" below. Replace the src="" of each
+     <img> with a path or URL to her picture, e.g.
+     <img src="photos/her1.jpg" alt="...">
+     There are 6 photo slots + 1 hero background slot.
+     To change the wedding date for the countdown, search
+     "WEDDING DATE" below.
+     ============================================================ */
+
+  :root{
+    --ink:#1d1426;          /* deep night plum */
+    --ink-soft:#2b1d38;
+    --gold:#d8a648;
+    --gold-soft:#e9c87f;
+    --rose:#e8a3ad;
+    --cream:#f6efe4;
+    --muted:#b9a8c9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink);
+    color:var(--cream);
+    font-family:'Jost',sans-serif;
+    font-weight:300;
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--rose);color:var(--ink)}
+
+  /* ---------- starfield ---------- */
+  #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+  /* ---------- shared ---------- */
+  section{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:110px 24px}
+  .eyebrow{
+    font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:22px;
+  }
+  h2{
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;
+    font-size:clamp(2rem,4.5vw,3.1rem);color:var(--cream);margin-bottom:18px;
+  }
+  .rule{width:64px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:26px 0}
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:40px 20px;
+  }
+  .hero .eyebrow{animation:rise 1.2s .2s ease both}
+  .hero h1{
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;
+    font-size:clamp(3rem,11vw,7.5rem);line-height:1.05;
+    background:linear-gradient(115deg,var(--cream) 30%,var(--gold-soft) 55%,var(--rose) 80%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:rise 1.2s .45s ease both;
+  }
+  .hero p.sub{
+    margin-top:28px;max-width:520px;color:var(--muted);font-size:1.02rem;
+    animation:rise 1.2s .7s ease both;
+  }
+  .hero .from{
+    margin-top:46px;font-family:'Cormorant Garamond',serif;font-style:italic;
+    font-size:1.3rem;color:var(--gold);animation:rise 1.2s .95s ease both;
+  }
+  .scroll-hint{
+    position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+    font-size:.68rem;letter-spacing:.35em;text-transform:uppercase;color:var(--muted);
+    animation:bob 2.6s ease-in-out infinite;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+  /* ---------- letter ---------- */
+  .letter{
+    background:var(--ink-soft);border:1px solid rgba(216,166,72,.25);
+    border-radius:4px;padding:clamp(34px,6vw,72px);
+    box-shadow:0 30px 80px rgba(0,0,0,.45);
+  }
+  .letter p{
+    font-family:'Cormorant Garamond',serif;font-size:clamp(1.15rem,2.2vw,1.45rem);
+    color:#ead9f0;margin-bottom:1.2em;font-weight:400;
+  }
+  .letter p:first-of-type::first-letter{
+    font-size:3.2em;float:left;line-height:.85;margin-right:10px;color:var(--gold);font-style:italic;
+  }
+  .letter .sign{
+    text-align:right;font-style:italic;color:var(--gold);font-size:1.35rem;margin-top:34px;margin-bottom:0;
+  }
+
+  /* ---------- gallery (polaroids) ---------- */
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:42px;margin-top:50px}
+  .polaroid{
+    background:#fbf7ee;padding:14px 14px 56px;border-radius:2px;
+    box-shadow:0 18px 45px rgba(0,0,0,.5);
+    transform:rotate(var(--tilt,0deg));transition:transform .45s ease,box-shadow .45s ease;
+    position:relative;
+  }
+  .polaroid:nth-child(odd){--tilt:-2.4deg}
+  .polaroid:nth-child(even){--tilt:2deg}
+  .polaroid:hover{transform:rotate(0) scale(1.04);box-shadow:0 26px 60px rgba(0,0,0,.6);z-index:2}
+  .polaroid::before{ /* tape */
+    content:"";position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(-3deg);
+    width:86px;height:26px;background:rgba(232,163,173,.55);border-radius:2px;
+  }
+  .frame{
+    aspect-ratio:4/5;background:linear-gradient(145deg,#3a2a4a,#241a30);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+  }
+  .frame img{width:100%;height:100%;object-fit:cover;display:block}
+  .frame .placeholder{
+    color:#9c87b5;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;text-align:center;padding:14px;
+  }
+  .frame img[src=""]{display:none}
+  .caption{
+    position:absolute;bottom:16px;left:0;right:0;text-align:center;
+    font-family:'Cormorant Garamond',serif;font-style:italic;color:#5c4a6e;font-size:1.05rem;
+  }
+
+  /* ---------- reasons ---------- */
+  .reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px;margin-top:46px}
+  .reason{
+    border:1px solid rgba(216,166,72,.2);border-radius:4px;padding:30px 28px;
+    background:rgba(43,29,56,.6);transition:border-color .3s, transform .3s;
+  }
+  .reason:hover{border-color:var(--gold);transform:translateY(-4px)}
+  .reason .num{
+    font-family:'Cormorant Garamond',serif;font-style:italic;
+    color:var(--rose);font-size:1.6rem;display:block;margin-bottom:10px;
+  }
+  .reason p{color:#d8c8e6;font-size:.98rem}
+
+  /* ---------- countdown ---------- */
+  .count-wrap{text-align:center}
+  .count{
+    display:flex;justify-content:center;gap:clamp(18px,5vw,56px);
+    margin-top:46px;flex-wrap:wrap;
+  }
+  .unit .val{
+    font-family:'Cormorant Garamond',serif;font-weight:500;
+    font-size:clamp(2.6rem,7vw,4.6rem);color:var(--gold-soft);line-height:1;
+  }
+  .unit .lbl{
+    font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin-top:10px;
+  }
+  .count-wrap .note{
+    margin-top:40px;font-family:'Cormorant Garamond',serif;font-style:italic;
+    color:var(--rose);font-size:1.15rem;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    position:relative;z-index:1;text-align:center;padding:70px 20px 60px;color:var(--muted);font-size:.85rem;
+  }
+  footer .heart{color:var(--rose);font-size:1.2rem}
+  footer .names{
+    font-family:'Cormorant Garamond',serif;font-style:italic;
+    color:var(--cream);font-size:1.5rem;margin-bottom:10px;
+  }
+
+  /* ---------- music button ---------- */
+  #music{
+    position:fixed;right:22px;bottom:22px;z-index:50;
+    width:54px;height:54px;border-radius:50%;cursor:pointer;
+    background:rgba(43,29,56,.82);border:1px solid rgba(216,166,72,.55);
+    color:var(--gold-soft);backdrop-filter:blur(6px);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.45);
+    transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+  }
+  #music:hover{transform:scale(1.08);border-color:var(--gold);box-shadow:0 14px 36px rgba(0,0,0,.55)}
+  #music svg{width:22px;height:22px;fill:currentColor}
+  #music .ic-pause{display:none}
+  #music.playing .ic-play{display:none}
+  #music.playing .ic-pause{display:block}
+  #music.playing{animation:pulse 2.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 10px 30px rgba(0,0,0,.45)}50%{box-shadow:0 10px 34px rgba(232,163,173,.45)}}
+  .music-hint{
+    position:fixed;right:84px;bottom:36px;z-index:50;
+    font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-soft);
+    font-size:1rem;background:rgba(43,29,56,.82);padding:7px 14px;border-radius:20px;
+    border:1px solid rgba(216,166,72,.4);backdrop-filter:blur(6px);white-space:nowrap;
+    opacity:0;transform:translateX(8px);transition:opacity .6s ease,transform .6s ease;pointer-events:none;
+  }
+  .music-hint.show{opacity:1;transform:none}
+
+  /* scroll reveal */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<!-- ================= MUSIC ================= -->
+<audio id="song" loop preload="auto" src="tum-se-hi.mp3"></audio>
+<div class="music-hint" id="musicHint">play our song ♪</div>
+<button id="music" aria-label="Play music">
+  <svg class="ic-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+  <svg class="ic-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+</button>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <p class="eyebrow">A small corner of the internet, just for you</p>
+  <h1>Pushpanjali</h1>
+  <p class="sub">Some people search their whole lives for what I found in you. This page is a tiny attempt to say what I feel every single day.</p>
+  <p class="from">— with all my love, Sashank</p>
+  <div class="scroll-hint">scroll ↓</div>
+</header>
+
+<!-- ================= LETTER ================= -->
+<section>
+  <div class="reveal">
+    <p class="eyebrow">A letter I'll never finish writing</p>
+    <h2>My dearest,</h2>
+    <div class="rule"></div>
+    <div class="letter">
+      <p>Funny how the most important person in my life began as a stranger on the internet. One message turned into a conversation, and that conversation somehow never ended. Soon you were the first thing I'd reach for every morning and the last name on my screen every night — every single day, without fail.</p>
+      <p>I still remember our first call, the nervous excitement of finally hearing your voice, hours disappearing like minutes. And then Diwali — the day the screen finally gave way to the real you. Of all the lights that day, none of them came close to you.</p>
+      <p>I used to be someone who was happiest on his own, who guarded his space and called it peace. Then you walked in and quietly rearranged everything. You didn't change who I am — you showed me who I could be. The man who once loved being alone now can't imagine a single day without you in it.</p>
+      <p>So here's my promise: to keep choosing you, the way I have since that very first message. I can't wait to stand beside you and call you mine forever — though honestly, my heart made that promise a long time ago.</p>
+      <p class="sign">Forever yours, Sashank</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section>
+  <div class="reveal">
+    <p class="eyebrow">Moments I never want to forget</p>
+    <h2>You, in every frame of my life</h2>
+    <div class="rule"></div>
+    <div class="gallery">
+
+      <!-- PHOTO SLOT 1 -->
+      <div class="polaroid">
+        <div class="frame">
+          <img src="IMG20250615224437.jpg" alt="Her photo 1">
+        </div>
+        <div class="caption">the smile that started it all</div>
+      </div>
+
+      <!-- PHOTO SLOT 2 -->
+      <div class="polaroid">
+        <div class="frame">
+          <img src="IMG20260326220834.jpg" alt="Her photo 2">
+        </div>
+        <div class="caption">my favourite view</div>
+      </div>
+
+      <!-- PHOTO SLOT 3 -->
+      <div class="polaroid">
+        <div class="frame">
+          <img src="IMG_20260612_215748.jpg" alt="Her photo 3">
+        </div>
+        <div class="caption">effortlessly beautiful</div>
+      </div>
+
+      <!-- PHOTO SLOT 4 -->
+      <div class="polaroid">
+        <div class="frame">
+          <img src="IMG20260405163419.jpg" alt="Us together 1">
+        </div>
+        <div class="caption">us, exactly as we should be</div>
+      </div>
+
+      <!-- PHOTO SLOT 5 -->
+      <div class="polaroid">
+        <div class="frame">
+          <img src="IMG_20250824_213458.jpg" alt="Us together 2">
+        </div>
+        <div class="caption">my whole heart in one picture</div>
+      </div>
+
+      <!-- PHOTO SLOT 6 -->
+      <div class="polaroid">
+        <div class="frame">
+          <img src="IMG_20260612_215409.jpg" alt="Her photo 4">
+        </div>
+        <div class="caption">how do you even do that?</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= REASONS ================= -->
+<section>
+  <div class="reveal">
+    <p class="eyebrow">An incomplete list</p>
+    <h2>Reasons I love you</h2>
+    <div class="rule"></div>
+    <div class="reasons">
+      <div class="reason"><span class="num">i.</span><p>For being so strong, even when you're scared — you face the things that frighten you and never let them win.</p></div>
+      <div class="reason"><span class="num">ii.</span><p>For always being there for me — through the good days and the hard ones, you never once let go of my hand.</p></div>
+      <div class="reason"><span class="num">iii.</span><p>For loving me in a way no one ever has — fully, patiently, without conditions or limits.</p></div>
+      <div class="reason"><span class="num">iv.</span><p>For wanting me the way you do — making me feel desired, missed, and chosen like never before.</p></div>
+      <div class="reason"><span class="num">v.</span><p>For turning a stranger from the internet into my whole world — and making it feel inevitable.</p></div>
+      <div class="reason"><span class="num">vi.</span><p>...and about ten thousand more reasons I'll keep telling you in person, for the rest of my life.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COUNTDOWN ================= -->
+<section class="count-wrap">
+  <div class="reveal">
+    <p class="eyebrow">Until the month I get to call you my wife</p>
+    <h2>Counting down to our October</h2>
+    <div class="count" id="countdown">
+      <div class="unit"><div class="val" id="d">–</div><div class="lbl">days</div></div>
+      <div class="unit"><div class="val" id="h">–</div><div class="lbl">hours</div></div>
+      <div class="unit"><div class="val" id="m">–</div><div class="lbl">minutes</div></div>
+      <div class="unit"><div class="val" id="s">–</div><div class="lbl">seconds</div></div>
+    </div>
+    <p class="note">the exact day is still ours to choose — but it's this October, and that's a promise</p>
+  </div>
+</section>
+
+<footer>
+  <div class="names">Sashank ♥ Pushpanjali</div>
+  <p>October 2026 · and every day after</p>
+  <p class="heart">♥</p>
+</footer>
+
+<script>
+/* ===== music player ===== */
+(function(){
+  const song = document.getElementById("song");
+  const btn  = document.getElementById("music");
+  const hint = document.getElementById("musicHint");
+  song.volume = 0;
+
+  function fadeTo(target, done){
+    clearInterval(song._fade);
+    song._fade = setInterval(()=>{
+      const step = target > song.volume ? .04 : -.04;
+      song.volume = Math.min(1, Math.max(0, song.volume + step));
+      if(Math.abs(song.volume - target) < .05){ song.volume = target; clearInterval(song._fade); done && done(); }
+    }, 60);
+  }
+  function play(){
+    song.play().then(()=>{ btn.classList.add("playing"); fadeTo(.85); hint.classList.remove("show"); })
+              .catch(()=>{});
+  }
+  function pause(){ fadeTo(0, ()=>song.pause()); btn.classList.remove("playing"); }
+
+  btn.addEventListener("click", ()=> song.paused ? play() : pause());
+
+  // gentle nudge to press play, then fade the hint away
+  setTimeout(()=>hint.classList.add("show"), 1400);
+  setTimeout(()=>hint.classList.remove("show"), 7000);
+})();
+
+/* ===== WEDDING DATE — no fixed day yet, counting to the start of October.
+   Once you pick the real date, just change this line, e.g.
+   new Date("2026-10-18T10:00:00+05:30")  ===== */
+const WEDDING_DATE = new Date("2026-10-01T00:00:00+05:30");
+
+function tick(){
+  const now = new Date();
+  let diff = Math.max(0, WEDDING_DATE - now);
+  const d = Math.floor(diff/864e5); diff -= d*864e5;
+  const h = Math.floor(diff/36e5);  diff -= h*36e5;
+  const m = Math.floor(diff/6e4);   diff -= m*6e4;
+  const s = Math.floor(diff/1e3);
+  document.getElementById("d").textContent = d;
+  document.getElementById("h").textContent = h;
+  document.getElementById("m").textContent = m;
+  document.getElementById("s").textContent = s;
+}
+tick(); setInterval(tick, 1000);
+
+/* ===== scroll reveal ===== */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+/* ===== gentle starfield ===== */
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+let stars = [];
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function resize(){
+  canvas.width = innerWidth; canvas.height = innerHeight;
+  stars = Array.from({length: Math.min(140, innerWidth/8)}, ()=>({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    r: Math.random()*1.4 + .3,
+    p: Math.random()*Math.PI*2,
+    sp: .004 + Math.random()*.01,
+    gold: Math.random() < .18
+  }));
+}
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  for(const st of stars){
+    st.p += st.sp;
+    const a = .25 + Math.abs(Math.sin(st.p))*.55;
+    ctx.beginPath();
+    ctx.arc(st.x, st.y, st.r, 0, Math.PI*2);
+    ctx.fillStyle = st.gold ? `rgba(216,166,72,${a})` : `rgba(246,239,228,${a*.8})`;
+    ctx.fill();
+  }
+  if(!reduced) requestAnimationFrame(draw);
+}
+resize(); addEventListener("resize", resize); draw();
+</script>
+</body>
+</html>
