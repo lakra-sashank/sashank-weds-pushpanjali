@@ -8,3 +8,11 @@
 .vscode/
 .idea/
 *.swp
+
+# Raw camera/phone originals (web-optimized copies are committed instead)
+PANA*.JPG
+IMG_20250917_140759.jpg
+IMG_20250917_121414_570.webp
+IMG-20250927-WA0272.jpg
+IMG-20251114-WA0001.jpeg
+*.mp4

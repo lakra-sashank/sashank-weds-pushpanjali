@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sashank &amp; Pushpanjali · 21 October 2026</title>
+<meta name="description" content="With the blessing of God, Sashank Lakra & Pushpanjali Peter invite you to celebrate their wedding — 21 October 2026, Queen of Apostles Church, Kurji, Patna.">
+
+<!-- ===== Social share preview (WhatsApp, etc.) ===== -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sashank &amp; Pushpanjali">
+<meta property="og:title" content="Sashank &amp; Pushpanjali — We're getting married!">
+<meta property="og:description" content="With the blessing of God, we invite you to share in our joy · 21 October 2026 · Queen of Apostles Church, Kurji, Patna.">
+<meta property="og:url" content="https://sashankpushpanjali.in/invite.html">
+<meta property="og:image" content="https://sashankpushpanjali.in/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbf7f0">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     CHRISTIAN WEDDING INVITATION — Sashank & Pushpanjali
+     EDIT NOTES:
+       • Ceremony TIMES are marked "TIME-TBD" — search & replace.
+       • Contact number marked "CONTACT-TBD".
+       • Countdown date: search "WEDDING DATE".
+       • Photos pull from this same folder (reused from the gallery).
+     ============================================================ */
+  :root{
+    --ivory:#fbf7f0;
+    --cream:#f4ecdf;
+    --paper:#fffdf8;
+    --ink:#3c322c;          /* warm brown-black */
+    --ink-soft:#6b5d52;
+    --gold:#b0894c;
+    --gold-soft:#d8b878;
+    --sage:#8a9a7b;
+    --blush:#d8a39b;
+    --line:rgba(176,137,76,.28);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ivory);color:var(--ink);
+    font-family:'Jost',sans-serif;font-weight:300;line-height:1.8;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--blush);color:#fff}
+  img{display:block;max-width:100%}
+
+  section{position:relative;max-width:1040px;margin:0 auto;padding:100px 24px}
+  .eyebrow{
+    font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:20px;
+  }
+  h2{
+    font-family:'Cormorant Garamond',serif;font-weight:500;font-style:italic;
+    font-size:clamp(2rem,4.6vw,3rem);color:var(--ink);margin-bottom:14px;line-height:1.1;
+  }
+  .script{font-family:'Great Vibes',cursive;font-weight:400;line-height:1}
+  .divider{display:flex;align-items:center;justify-content:center;gap:16px;margin:30px 0 8px}
+  .divider .l{height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .divider .l.r{background:linear-gradient(90deg,var(--gold),transparent)}
+  .divider .x{color:var(--gold);font-size:1.1rem}
+  .center{text-align:center}
+
+  /* ---------- petals canvas ---------- */
+  #petals{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:60px 22px;
+  }
+  .hero .cross{font-size:1.4rem;color:var(--gold);letter-spacing:.3em;animation:fade 1.4s .1s ease both}
+  .hero .intro{
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;
+    color:var(--ink-soft);margin:22px 0 6px;animation:fade 1.4s .3s ease both;
+  }
+  .hero .names{
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(3.6rem,13vw,8rem);line-height:.95;color:var(--ink);
+    margin:6px 0;animation:rise 1.4s .5s ease both;
+  }
+  .hero .names .amp{color:var(--gold);display:block;font-size:.5em;margin:2px 0}
+  .hero .tag{
+    letter-spacing:.36em;text-transform:uppercase;font-size:.78rem;color:var(--gold);
+    margin-top:18px;animation:fade 1.4s .8s ease both;
+  }
+  .hero .date{
+    font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--ink);
+    margin-top:30px;animation:fade 1.4s 1s ease both;
+  }
+  .hero .place{color:var(--ink-soft);font-size:.95rem;animation:fade 1.4s 1.1s ease both}
+  .scroll-hint{
+    position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+    font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);
+    animation:bob 2.6s ease-in-out infinite;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
+
+  /* ---------- scripture ---------- */
+  .verse{position:relative;z-index:1;text-align:center;background:var(--cream)}
+  .verse .quote{
+    font-family:'Cormorant Garamond',serif;font-style:italic;
+    font-size:clamp(1.3rem,3vw,1.9rem);color:var(--ink);max-width:760px;margin:0 auto;
+  }
+  .verse .ref{margin-top:24px;letter-spacing:.28em;text-transform:uppercase;font-size:.74rem;color:var(--gold)}
+
+  /* ---------- invite text ---------- */
+  .invite{position:relative;z-index:1;text-align:center}
+  .invite p{max-width:680px;margin:0 auto;color:var(--ink-soft);font-size:1.05rem}
+  .invite .lead{
+    font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--ink);
+    font-size:clamp(1.2rem,2.6vw,1.55rem);margin-bottom:18px;
+  }
+
+  /* ---------- couple / families ---------- */
+  .pair{display:grid;grid-template-columns:1fr auto 1fr;gap:30px;align-items:start;margin-top:46px}
+  .person{text-align:center}
+  .person .photo{
+    width:200px;height:240px;margin:0 auto 22px;border-radius:160px 160px 6px 6px;
+    overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 40px rgba(60,40,20,.16);background:var(--cream);
+  }
+  .person .photo img{width:100%;height:100%;object-fit:cover}
+  .person .nm{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.8rem;color:var(--ink)}
+  .person .role{letter-spacing:.26em;text-transform:uppercase;font-size:.66rem;color:var(--gold);margin:6px 0 12px}
+  .person .par{color:var(--ink-soft);font-size:.95rem}
+  .person .par .late{font-style:italic;color:var(--ink-soft)}
+  .person .par small{display:block;color:var(--blush);font-size:.82rem;margin-top:6px}
+  .pair .amp{align-self:center;font-family:'Great Vibes',cursive;font-size:3rem;color:var(--gold)}
+
+  /* ---------- events ---------- */
+  .events{background:var(--cream);position:relative;z-index:1}
+  .ev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;margin-top:46px}
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:6px;
+    padding:40px 32px;text-align:center;box-shadow:0 16px 40px rgba(60,40,20,.08);
+  }
+  .card .ic{font-size:1.6rem;color:var(--gold)}
+  .card h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:1.7rem;color:var(--ink);margin:10px 0 4px}
+  .card .when{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:var(--gold);margin-bottom:14px}
+  .card .where{color:var(--ink-soft);font-size:.96rem}
+  .card .where strong{color:var(--ink);font-weight:400;display:block;font-size:1.05rem;margin-bottom:2px}
+  .card a.map{
+    display:inline-block;margin-top:18px;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:3px;text-decoration:none;transition:.3s;
+  }
+  .card a.map:hover{color:var(--ink);border-color:var(--gold)}
+
+  /* ---------- countdown ---------- */
+  .count-wrap{text-align:center;position:relative;z-index:1}
+  .count{display:flex;justify-content:center;gap:clamp(16px,5vw,52px);margin-top:42px;flex-wrap:wrap}
+  .unit .val{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(2.4rem,7vw,4.2rem);color:var(--gold);line-height:1}
+  .unit .lbl{font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft);margin-top:8px}
+
+  /* ---------- gallery ---------- */
+  .gal{position:relative;z-index:1}
+  .gal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:42px}
+  .gal-grid figure{overflow:hidden;border-radius:6px;border:1px solid var(--line);box-shadow:0 12px 30px rgba(60,40,20,.1)}
+  .gal-grid img{width:100%;height:280px;object-fit:cover;transition:transform .6s ease}
+  .gal-grid figure:hover img{transform:scale(1.06)}
+
+  /* ---------- rsvp ---------- */
+  .rsvp{background:var(--cream);text-align:center;position:relative;z-index:1}
+  .rsvp p{max-width:560px;margin:0 auto 26px;color:var(--ink-soft)}
+  .btn{
+    display:inline-block;margin:8px;padding:14px 30px;border-radius:40px;
+    font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;transition:.3s;
+  }
+  .btn.primary{background:var(--gold);color:#fff;border:1px solid var(--gold)}
+  .btn.primary:hover{background:var(--ink);border-color:var(--ink)}
+  .btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+  .btn.ghost:hover{background:var(--gold);color:#fff}
+
+  /* ---------- footer ---------- */
+  footer{position:relative;z-index:1;text-align:center;padding:70px 22px 60px;background:var(--ink);color:#e9dccb}
+  footer .mono{font-family:'Great Vibes',cursive;font-size:2.6rem;color:var(--gold-soft);margin-bottom:8px}
+  footer .sm{font-size:.82rem;letter-spacing:.06em;color:#c9b9a4}
+  footer .cross{color:var(--gold-soft);margin-top:14px;letter-spacing:.3em}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:680px){
+    .pair{grid-template-columns:1fr;gap:34px}
+    .pair .amp{transform:rotate(0)}
+    section{padding:78px 22px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="petals"></canvas>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="cross">✝</div>
+  <p class="intro">With the blessing of God, and joyful hearts</p>
+  <div class="names">Sashank<span class="amp script">&amp;</span>Pushpanjali</div>
+  <p class="tag">are getting married</p>
+  <p class="date">Wednesday, 21<sup>st</sup> October 2026</p>
+  <p class="place">Queen of Apostles Church · Kurji, Patna</p>
+  <div class="scroll-hint">scroll ↓</div>
+</header>
+
+<!-- ================= SCRIPTURE ================= -->
+<section class="verse">
+  <div class="reveal">
+    <div class="cross" style="color:var(--gold);font-size:1.3rem">✝</div>
+    <div class="divider"><span class="l"></span><span class="x">❦</span><span class="l r"></span></div>
+    <p class="quote">“Love is patient, love is kind. It does not envy, it does not boast, it is not proud… It always protects, always trusts, always hopes, always perseveres. Love never fails.”</p>
+    <p class="ref">1 Corinthians 13 : 4–7</p>
+  </div>
+</section>
+
+<!-- ================= INVITATION ================= -->
+<section class="invite">
+  <div class="reveal">
+    <p class="eyebrow">Together with their families</p>
+    <h2>You are warmly invited</h2>
+    <div class="divider"><span class="l"></span><span class="x">❦</span><span class="l r"></span></div>
+    <p class="lead">to share in the joy of our wedding, as we are united in holy matrimony before God and the ones we love.</p>
+    <p>Your presence and blessings would mean the world to us as we begin this new chapter of our lives together.</p>
+  </div>
+</section>
+
+<!-- ================= COUPLE & FAMILIES ================= -->
+<section>
+  <div class="reveal center">
+    <p class="eyebrow">The bride &amp; the groom</p>
+    <h2>Two families, one joy</h2>
+    <div class="divider"><span class="l"></span><span class="x">❦</span><span class="l r"></span></div>
+  </div>
+  <div class="reveal">
+    <div class="pair">
+      <div class="person">
+        <div class="photo"><img src="IMG_20260612_215748.jpg" alt="Pushpanjali Peter"></div>
+        <div class="nm">Pushpanjali Peter</div>
+        <div class="role">The Bride</div>
+        <p class="par">
+          Daughter of<br>
+          <span class="late">(Late) Mr. Remy Peter</span><br>
+          <span class="late">&amp; (Late) Mrs. Sunita Peter</span>
+          <small>lovingly given in marriage by her sister, Anjali Peter · remembered always in our hearts ✝</small>
+        </p>
+      </div>
+      <div class="amp">&amp;</div>
+      <div class="person">
+        <div class="photo"><img src="IMG_20250824_213458.jpg" alt="Sashank Lakra"></div>
+        <div class="nm">Sashank Lakra</div>
+        <div class="role">The Groom</div>
+        <p class="par">
+          Son of<br>
+          Mr. Bimal Kumar Lakra<br>
+          &amp; Mrs. Sushma Lakra
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EVENTS ================= -->
+<section class="events">
+  <div class="reveal center">
+    <p class="eyebrow">The celebrations</p>
+    <h2>Order of events</h2>
+    <div class="divider"><span class="l"></span><span class="x">❦</span><span class="l r"></span></div>
+  </div>
+  <div class="reveal">
+    <div class="ev-grid">
+      <div class="card">
+        <div class="ic">🌼</div>
+        <h3>Nahchu</h3>
+        <p class="when">Tuesday · 20<sup>th</sup> October 2026 · TIME-TBD</p>
+        <p class="where">
+          <strong>The Bride's Residence</strong>
+          A.G. Colony, Patna
+        </p>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=A.G.+Colony+Patna" target="_blank" rel="noopener">View on map →</a>
+      </div>
+      <div class="card">
+        <div class="ic">✝</div>
+        <h3>Holy Matrimony</h3>
+        <p class="when">Wednesday · 21<sup>st</sup> October 2026 · TIME-TBD</p>
+        <p class="where">
+          <strong>Queen of Apostles Church</strong>
+          Digha Ghat, Kurji, Patna
+        </p>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Queen+of+Apostles+Church+Kurji+Digha+Ghat+Patna" target="_blank" rel="noopener">View on map →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COUNTDOWN ================= -->
+<section class="count-wrap">
+  <div class="reveal">
+    <p class="eyebrow">Counting every blessed moment</p>
+    <h2>Until we say “I do”</h2>
+    <div class="divider"><span class="l"></span><span class="x">❦</span><span class="l r"></span></div>
+    <div class="count" id="countdown">
+      <div class="unit"><div class="val" id="d">–</div><div class="lbl">days</div></div>
+      <div class="unit"><div class="val" id="h">–</div><div class="lbl">hours</div></div>
+      <div class="unit"><div class="val" id="m">–</div><div class="lbl">minutes</div></div>
+      <div class="unit"><div class="val" id="s">–</div><div class="lbl">seconds</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="gal">
+  <div class="reveal center">
+    <p class="eyebrow">Moments of us</p>
+    <h2>Our journey, in pictures</h2>
+    <div class="divider"><span class="l"></span><span class="x">❦</span><span class="l r"></span></div>
+  </div>
+  <div class="reveal">
+    <div class="gal-grid">
+      <figure><img src="IMG20250615224437.jpg" alt="Pushpanjali"></figure>
+      <figure><img src="IMG20260405163419.jpg" alt="Sashank & Pushpanjali"></figure>
+      <figure><img src="IMG20260326220834.jpg" alt="Pushpanjali"></figure>
+      <figure><img src="IMG_20260612_215409.jpg" alt="Pushpanjali"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RSVP ================= -->
+<section class="rsvp">
+  <div class="reveal">
+    <p class="eyebrow">Kindly respond</p>
+    <h2>Will you celebrate with us?</h2>
+    <div class="divider"><span class="l"></span><span class="x">❦</span><span class="l r"></span></div>
+    <p>We would be honoured to have you with us. Please reach out to confirm your presence or for any details about the celebrations.</p>
+    <a class="btn primary" href="https://wa.me/CONTACT-TBD?text=Hi!%20We'd%20love%20to%20attend%20Sashank%20%26%20Pushpanjali's%20wedding." target="_blank" rel="noopener">Message on WhatsApp</a>
+    <a class="btn ghost" href="tel:CONTACT-TBD">Call us</a>
+  </div>
+</section>
+
+<footer>
+  <div class="mono">Sashank &amp; Pushpanjali</div>
+  <p class="sm">21<sup>st</sup> October 2026 · Queen of Apostles Church, Kurji, Patna</p>
+  <p class="cross">✝</p>
+  <p class="sm" style="margin-top:14px;opacity:.7">“Therefore what God has joined together, let no one separate.” — Mark 10:9</p>
+</footer>
+
+<script>
+/* ===== WEDDING DATE — Holy Matrimony, 21 Oct 2026 (time editable) ===== */
+const WEDDING_DATE = new Date("2026-10-21T09:00:00+05:30");
+function tick(){
+  const now=new Date(); let diff=Math.max(0,WEDDING_DATE-now);
+  const d=Math.floor(diff/864e5); diff-=d*864e5;
+  const h=Math.floor(diff/36e5);  diff-=h*36e5;
+  const m=Math.floor(diff/6e4);   diff-=m*6e4;
+  const s=Math.floor(diff/1e3);
+  d_.textContent=d; h_.textContent=h; m_.textContent=m; s_.textContent=s;
+}
+const d_=document.getElementById("d"),h_=document.getElementById("h"),m_=document.getElementById("m"),s_=document.getElementById("s");
+tick(); setInterval(tick,1000);
+
+/* ===== scroll reveal ===== */
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}})},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+/* ===== gentle falling petals ===== */
+const cv=document.getElementById("petals"),cx=cv.getContext("2d");
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let P=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight;
+  P=Array.from({length:Math.min(34,innerWidth/26)},()=>mk());}
+function mk(){return{x:Math.random()*cv.width,y:Math.random()*cv.height,
+  r:5+Math.random()*7,sp:.25+Math.random()*.6,sw:.6+Math.random()*1.1,
+  ph:Math.random()*Math.PI*2,tone:Math.random()<.5?'216,179,120':'216,163,155'};}
+function draw(){cx.clearRect(0,0,cv.width,cv.height);
+  for(const p of P){p.y+=p.sp;p.ph+=.02;p.x+=Math.sin(p.ph)*p.sw;
+    if(p.y>cv.height+12){p.y=-12;p.x=Math.random()*cv.width;}
+    cx.beginPath();
+    cx.ellipse(p.x,p.y,p.r,p.r*.55,p.ph,0,Math.PI*2);
+    cx.fillStyle=`rgba(${p.tone},.5)`;cx.fill();}
+  if(!reduced) requestAnimationFrame(draw);}
+rs(); addEventListener("resize",rs); draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Save the Date · Sashank &amp; Pushpanjali</title>
+<meta name="description" content="Save the Date — Sashank & Pushpanjali · 21 October 2026 · Queen of Apostles Church, Kurji, Patna.">
+<meta property="og:title" content="Save the Date — Sashank &amp; Pushpanjali">
+<meta property="og:description" content="21 October 2026 · Queen of Apostles Church, Kurji, Patna">
+<meta property="og:image" content="https://sashankpushpanjali.in/og-image.jpg">
+<meta name="theme-color" content="#0f2a3f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     SAVE-THE-DATE E-CARD (vertical) — Sashank & Pushpanjali
+     Christian theme. EDIT: TIME-TBD · "SWAP CARICATURE" below.
+     Tip: open full screen & screen-record to make a shareable video.
+     ============================================================ */
+  :root{
+    --gold:#caa24e;--gold-soft:#e6c980;--gold-lite:#f6e6bc;
+    --ivory:#fbf6ec;--cream:#f1e6cf;--ink:#33291f;
+    --sky1:#dfeaf0;--sky2:#f4ece0;--sage:#7e9b78;--blush:#e3b4ad;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#0f1c24;font-family:'Jost',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:14px}
+  .stage{
+    position:relative;width:min(95vw,430px);height:min(94vh,860px);
+    border-radius:20px;overflow:hidden;
+    box-shadow:0 30px 80px rgba(0,0,0,.55);
+    background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 60%,var(--cream) 100%);
+  }
+  .stage::after{ /* gold inner border */
+    content:"";position:absolute;inset:12px;border:1.5px solid var(--gold);
+    border-radius:14px;pointer-events:none;z-index:8;opacity:0;animation:fade 1.2s 2.2s ease forwards;
+  }
+  svg{display:block}
+  @keyframes fade{to{opacity:1}}
+
+  /* ---- soft sun glow ---- */
+  .glow{position:absolute;top:38%;left:50%;width:300px;height:300px;transform:translate(-50%,-50%);
+    background:radial-gradient(circle,rgba(246,230,188,.7),transparent 60%);z-index:1}
+
+  /* ---- church + cross silhouette ---- */
+  .church{position:absolute;left:50%;top:30%;transform:translateX(-50%);width:160px;z-index:2;opacity:0;animation:fade 1.4s 1.4s ease forwards}
+  .church path,.church rect,.church line{fill:rgba(120,140,150,.22);stroke:none}
+  .church .cross{stroke:var(--gold);stroke-width:3;fill:none;stroke-linecap:round}
+
+  /* ---- arch frame ---- */
+  .arch{position:absolute;inset:0;z-index:6;pointer-events:none}
+  .arch path{fill:none;stroke:var(--gold);stroke-width:2.5;
+    stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 2.6s .2s ease forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+
+  /* ---- floral corners ---- */
+  .floral{position:absolute;top:-6px;width:200px;z-index:7;transform-origin:top center;opacity:0}
+  .floral.left{left:-22px;animation:bloomL 1.3s .5s ease forwards}
+  .floral.right{right:-22px;transform:scaleX(-1);animation:bloomR 1.3s .7s ease forwards}
+  @keyframes bloomL{from{opacity:0;transform:translateY(-26px) rotate(-8deg)}to{opacity:1;transform:none}}
+  @keyframes bloomR{from{opacity:0;transform:scaleX(-1) translateY(-26px) rotate(-8deg)}to{opacity:1;transform:scaleX(-1)}}
+  .petal{fill:#fff}.petal.b{fill:#f7dfdb}.leaf{fill:var(--sage)}.leaf.d{fill:#5f7d59}
+  .floral .sway{transform-origin:top center;animation:sway 5s ease-in-out 2s infinite alternate}
+  @keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+
+  /* ---- doves ---- */
+  .dove{position:absolute;width:34px;z-index:7;fill:#fff;filter:drop-shadow(0 2px 3px rgba(0,0,0,.12))}
+  .dove path.w{fill:#fff}.dove path.s{fill:#eee}
+  .dove1{top:20%;left:-40px;animation:fly1 9s ease-in-out 1.6s infinite}
+  .dove2{top:26%;right:-40px;transform:scaleX(-1);animation:fly2 11s ease-in-out 2.4s infinite}
+  @keyframes fly1{0%{left:-40px;top:24%}50%{left:36%;top:17%}100%{left:108%;top:22%}}
+  @keyframes fly2{0%{right:-40px;top:30%}50%{right:40%;top:22%}100%{right:108%;top:28%}}
+  .dove .wing{transform-origin:60% 50%;animation:flap .5s ease-in-out infinite alternate}
+  @keyframes flap{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+
+  /* ---- text ---- */
+  .content{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;text-align:center;padding:64px 26px 26px}
+  .std{font-family:'Great Vibes',cursive;font-size:3.5rem;line-height:.9;
+    background:linear-gradient(100deg,var(--gold) 20%,var(--gold-lite) 50%,var(--gold) 80%);
+    background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+    padding:.1em 0;opacity:0;animation:drop 1.1s 1s ease forwards, shine 6s linear 2s infinite}
+  @keyframes drop{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+  @keyframes shine{to{background-position:-220% center}}
+  .sub{font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ink);opacity:0;animation:fade 1s 1.5s ease forwards;margin-top:2px}
+  .names{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;
+    font-size:1.7rem;color:var(--ink);margin-top:8px;opacity:0;animation:fade 1.1s 1.7s ease forwards}
+  .names .amp{font-family:'Great Vibes',cursive;color:var(--gold);font-style:normal;font-size:1.3rem}
+
+  /* couple area */
+  .couple{flex:1;display:flex;align-items:flex-end;justify-content:center;width:100%;position:relative}
+  .couple svg{width:min(74%,250px);opacity:0;transform:translateY(20px);animation:riseC 1.2s 1.9s ease forwards}
+  @keyframes riseC{to{opacity:1;transform:none}}
+  /* If you commission a caricature: SWAP CARICATURE — replace the <svg class="cartoon">
+     with <img src="caricature.png" class="cartoon-img"> and keep this style. */
+  .cartoon-img{width:min(78%,260px);object-fit:contain;opacity:0;animation:riseC 1.2s 1.9s ease forwards}
+
+  /* date + venue */
+  .when{margin-top:8px;opacity:0;animation:fade 1s 2.3s ease forwards}
+  .when .d{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.5rem;color:var(--ink);letter-spacing:.12em}
+  .when .dot{color:var(--gold);margin:0 6px}
+  .venue{font-size:.74rem;letter-spacing:.12em;color:var(--ink);margin-top:6px;opacity:.9}
+  .venue .pin{color:var(--gold)}
+  .nahchu{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin-top:10px;opacity:0;animation:fade 1s 2.5s ease forwards}
+  .cross-tiny{color:var(--gold);font-size:.9rem;margin-top:10px;opacity:0;animation:fade 1s 2.6s ease forwards}
+
+  /* falling petals canvas */
+  #fall{position:absolute;inset:0;z-index:7;pointer-events:none}
+
+  /* tap-to-replay */
+  .replay{position:absolute;bottom:16px;right:18px;z-index:9;font-size:.6rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--gold);background:rgba(255,255,255,.5);border:1px solid var(--gold);
+    border-radius:20px;padding:6px 12px;cursor:pointer;opacity:0;animation:fade 1s 3s ease forwards}
+
+  @media (prefers-reduced-motion: reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+  <div class="glow"></div>
+
+  <!-- church + cross -->
+  <svg class="church" viewBox="0 0 160 120" aria-hidden="true">
+    <rect x="56" y="46" width="48" height="60"/>
+    <path d="M56 46 L80 22 L104 46 Z"/>
+    <rect x="34" y="62" width="22" height="44"/>
+    <rect x="104" y="62" width="22" height="44"/>
+    <line class="cross" x1="80" y1="6" x2="80" y2="22"/>
+    <line class="cross" x1="73" y1="12" x2="87" y2="12"/>
+  </svg>
+
+  <!-- doves -->
+  <svg class="dove dove1" viewBox="0 0 50 30" aria-hidden="true">
+    <path class="s" d="M4 18 q10 -4 20 -2 q8 1 22 -8 q-6 12 -20 14 q-12 2 -22 -4Z"/>
+    <path class="w wing" d="M20 14 q6 -12 18 -10 q-4 8 -18 12Z"/>
+  </svg>
+  <svg class="dove dove2" viewBox="0 0 50 30" aria-hidden="true">
+    <path class="s" d="M4 18 q10 -4 20 -2 q8 1 22 -8 q-6 12 -20 14 q-12 2 -22 -4Z"/>
+    <path class="w wing" d="M20 14 q6 -12 18 -10 q-4 8 -18 12Z"/>
+  </svg>
+
+  <!-- arch frame -->
+  <svg class="arch" viewBox="0 0 430 860" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M40 300
+             C40 130 130 60 215 60
+             C300 60 390 130 390 300
+             L390 800 L40 800 Z"/>
+  </svg>
+
+  <!-- floral corners -->
+  <svg class="floral left" viewBox="0 0 200 150" aria-hidden="true">
+    <g class="sway">
+      <path class="leaf d" d="M10 10 q40 20 70 10 q-30 18 -70 4Z"/>
+      <path class="leaf" d="M30 4 q50 16 90 40 q-46 6 -92 -22Z"/>
+      <path class="leaf" d="M0 40 q40 30 80 36 q-44 14 -84 -18Z"/>
+      <g transform="translate(40,28)"><circle class="petal b" r="20"/><circle class="petal" r="13"/><circle class="petal b" cx="-7" cy="-6" r="7"/><circle class="petal" cx="6" cy="5" r="6"/></g>
+      <g transform="translate(92,52) scale(.9)"><circle class="petal" r="18"/><circle class="petal b" r="11"/><circle class="petal" cx="6" cy="-5" r="6"/></g>
+      <g transform="translate(20,74) scale(.8)"><circle class="petal b" r="16"/><circle class="petal" r="10"/></g>
+      <g transform="translate(120,18) scale(.7)"><circle class="petal" r="15"/><circle class="petal b" r="9"/></g>
+    </g>
+  </svg>
+  <svg class="floral right" viewBox="0 0 200 150" aria-hidden="true">
+    <g class="sway">
+      <path class="leaf d" d="M10 10 q40 20 70 10 q-30 18 -70 4Z"/>
+      <path class="leaf" d="M30 4 q50 16 90 40 q-46 6 -92 -22Z"/>
+      <path class="leaf" d="M0 40 q40 30 80 36 q-44 14 -84 -18Z"/>
+      <g transform="translate(40,28)"><circle class="petal b" r="20"/><circle class="petal" r="13"/><circle class="petal b" cx="-7" cy="-6" r="7"/><circle class="petal" cx="6" cy="5" r="6"/></g>
+      <g transform="translate(92,52) scale(.9)"><circle class="petal" r="18"/><circle class="petal b" r="11"/><circle class="petal" cx="6" cy="-5" r="6"/></g>
+      <g transform="translate(20,74) scale(.8)"><circle class="petal b" r="16"/><circle class="petal" r="10"/></g>
+      <g transform="translate(120,18) scale(.7)"><circle class="petal" r="15"/><circle class="petal b" r="9"/></g>
+    </g>
+  </svg>
+
+  <canvas id="fall"></canvas>
+
+  <!-- content -->
+  <div class="content">
+    <div class="std">Save the Date</div>
+    <div class="sub">for the wedding celebration of</div>
+    <div class="names">Sashank <span class="amp">&amp;</span> Pushpanjali</div>
+
+    <div class="couple">
+      <!-- AUTO-SWAP: drop a file named "caricature.png" (transparent bg) into this folder
+           and it replaces the cartoon automatically. No code change needed. -->
+      <img src="caricature.png" class="cartoon-img" alt="Sashank & Pushpanjali"
+           onerror="this.style.display='none';document.getElementById('cartoonFallback').style.display='block';">
+      <svg id="cartoonFallback" class="cartoon" style="display:none" viewBox="0 0 220 230" aria-label="The couple">
+        <!-- shadow -->
+        <ellipse cx="110" cy="222" rx="78" ry="8" fill="rgba(80,60,30,.16)"/>
+
+        <!-- ===== GROOM (left) ===== -->
+        <g>
+          <!-- legs/trousers -->
+          <path d="M60 150 h34 l-2 66 h-12 l-6 -44 -6 44 h-12Z" fill="#26303f"/>
+          <rect x="58" y="206" width="20" height="10" rx="3" fill="#1d2530"/>
+          <rect x="80" y="206" width="20" height="10" rx="3" fill="#1d2530"/>
+          <!-- suit jacket -->
+          <path d="M58 110 q22 -14 44 0 l6 56 q-28 14 -56 0Z" fill="#2f3b4d"/>
+          <!-- shirt + tie -->
+          <path d="M76 112 l8 8 l8 -8 l-2 44 h-12Z" fill="#f4f1ea"/>
+          <path d="M82 120 l4 0 l2 28 l-4 4 l-4 -4Z" fill="#8a2b33"/>
+          <!-- lapels -->
+          <path d="M80 110 l-4 24 l8 -18Z" fill="#3a485d"/>
+          <path d="M100 110 l4 24 l-8 -18Z" fill="#3a485d"/>
+          <!-- neck -->
+          <rect x="78" y="98" width="14" height="14" rx="5" fill="#d8a87e"/>
+          <!-- head -->
+          <circle cx="85" cy="84" r="20" fill="#e3b487"/>
+          <!-- hair -->
+          <path d="M65 82 q-2 -26 22 -26 q22 0 20 24 q-6 -12 -20 -12 q-16 0 -22 14Z" fill="#241a14"/>
+          <!-- glasses -->
+          <circle cx="78" cy="84" r="6" fill="none" stroke="#241a14" stroke-width="1.6"/>
+          <circle cx="93" cy="84" r="6" fill="none" stroke="#241a14" stroke-width="1.6"/>
+          <line x1="84" y1="84" x2="87" y2="84" stroke="#241a14" stroke-width="1.6"/>
+          <!-- face -->
+          <circle cx="78" cy="85" r="1.6" fill="#241a14"/>
+          <circle cx="93" cy="85" r="1.6" fill="#241a14"/>
+          <path d="M80 94 q5 4 10 0" fill="none" stroke="#9c5a47" stroke-width="1.6" stroke-linecap="round"/>
+          <!-- beard hint -->
+          <path d="M73 90 q12 14 24 0 q-2 10 -12 11 q-10 -1 -12 -11Z" fill="#2e2118" opacity=".55"/>
+        </g>
+
+        <!-- ===== BRIDE (right) ===== -->
+        <g>
+          <!-- gown -->
+          <path d="M150 120 q-26 36 -34 96 q34 16 70 0 q-8 -60 -34 -96Z" fill="#fdfdfd"/>
+          <path d="M150 120 q-20 30 -28 84 q28 10 56 0 q-8 -54 -28 -84Z" fill="#ffffff"/>
+          <path d="M132 200 q18 8 36 0" fill="none" stroke="#ece6da" stroke-width="2"/>
+          <!-- bodice -->
+          <path d="M138 112 q12 -10 24 0 l3 18 q-15 8 -30 0Z" fill="#f3eee4"/>
+          <!-- neck -->
+          <rect x="143" y="100" width="13" height="13" rx="5" fill="#e9bb95"/>
+          <!-- head -->
+          <circle cx="150" cy="86" r="19" fill="#f0c39d"/>
+          <!-- hair (long, dark) -->
+          <path d="M131 86 q-2 -24 19 -24 q21 0 19 24 q4 30 -6 50 q-6 -34 -13 -46 q-7 12 -13 46 q-10 -20 -6 -50Z" fill="#1c130d"/>
+          <path d="M133 80 q17 -12 34 0 q-6 -10 -17 -10 q-11 0 -17 10Z" fill="#140d08"/>
+          <!-- veil -->
+          <path d="M129 70 q21 -22 42 0 q6 50 -6 92 q-15 8 -30 0 q-12 -42 -6 -92Z" fill="#ffffff" opacity=".34"/>
+          <!-- face -->
+          <circle cx="144" cy="86" r="1.7" fill="#241a14"/>
+          <circle cx="156" cy="86" r="1.7" fill="#241a14"/>
+          <circle cx="142" cy="91" r="2.4" fill="#eaa3a0" opacity=".6"/>
+          <circle cx="158" cy="91" r="2.4" fill="#eaa3a0" opacity=".6"/>
+          <path d="M146 94 q4 4 8 0" fill="none" stroke="#b5575a" stroke-width="1.6" stroke-linecap="round"/>
+          <!-- bouquet -->
+          <g transform="translate(150,150)">
+            <circle r="13" fill="#7e9b78"/>
+            <circle cx="-5" cy="-3" r="5" fill="#e3b4ad"/><circle cx="5" cy="-2" r="5" fill="#fff"/>
+            <circle cx="0" cy="4" r="5" fill="#e88f96"/><circle cx="-6" cy="4" r="4" fill="#fff"/><circle cx="6" cy="4" r="4" fill="#e3b4ad"/>
+          </g>
+        </g>
+
+        <!-- groom's arm around bride -->
+        <path d="M104 120 q22 6 30 22 q-6 8 -16 4 q-12 -10 -18 -18Z" fill="#2f3b4d"/>
+      </svg>
+    </div>
+
+    <div class="when">
+      <div class="d">21 <span class="dot">·</span> 10 <span class="dot">·</span> 2026</div>
+      <div class="venue"><span class="pin">⛪</span> Queen of Apostles Church · Kurji, Patna</div>
+    </div>
+    <div class="nahchu">Nahchu · 20<sup>th</sup> Oct · A.G. Colony, Patna</div>
+    <div class="cross-tiny">✝</div>
+  </div>
+
+  <button class="replay" id="replay">↺ replay</button>
+</div>
+
+<script>
+/* falling petals inside the card */
+const cv=document.getElementById("fall"),cx=cv.getContext("2d"),stage=document.getElementById("stage");
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let P=[];
+function rs(){cv.width=stage.clientWidth;cv.height=stage.clientHeight;
+  P=Array.from({length:18},mk);}
+function mk(){return{x:Math.random()*cv.width,y:Math.random()*cv.height,
+  r:4+Math.random()*5,sp:.3+Math.random()*.7,sw:.4+Math.random()*1,ph:Math.random()*6.28,
+  c:Math.random()<.5?'255,255,255':'227,180,173'};}
+function draw(){cx.clearRect(0,0,cv.width,cv.height);
+  for(const p of P){p.y+=p.sp;p.ph+=.02;p.x+=Math.sin(p.ph)*p.sw;
+    if(p.y>cv.height+10){p.y=-10;p.x=Math.random()*cv.width;}
+    cx.beginPath();cx.ellipse(p.x,p.y,p.r,p.r*.5,p.ph,0,6.28);
+    cx.fillStyle=`rgba(${p.c},.55)`;cx.fill();}
+  if(!reduced)requestAnimationFrame(draw);}
+rs();addEventListener("resize",rs);draw();
+
+/* replay the intro animations */
+document.getElementById("replay").addEventListener("click",()=>{
+  const c=document.getElementById("stage");
+  c.querySelectorAll('.std,.sub,.names,.couple svg,.cartoon-img,.when,.nahchu,.cross-tiny,.arch path,.floral,.church,.stage::after').forEach(el=>{
+    el.style.animation='none';void el.offsetWidth;el.style.animation='';});
+  document.location.hash='';
+});
+</script>
+</body>
+</html>
